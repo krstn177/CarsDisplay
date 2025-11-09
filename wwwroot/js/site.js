@@ -1,4 +1,5 @@
-﻿
+﻿// site.js
+
 document.addEventListener("DOMContentLoaded", function () {
     const modal = document.getElementById("carModal");
     const modalImage = document.getElementById("modalImage");
@@ -18,18 +19,18 @@ document.addEventListener("DOMContentLoaded", function () {
             <p><strong>Transmission:</strong> ${carData.transmission}</p>
         `;
 
+        modal.classList.add("open");
         modal.setAttribute("aria-hidden", "false");
-        modal.classList.add("show");
-        document.body.style.overflow = "hidden";
+        document.body.style.overflow = "hidden"; // prevent background scrolling
     }
 
     function closeModal() {
-        modal.classList.remove("show");
+        modal.classList.remove("open");
         modal.setAttribute("aria-hidden", "true");
         document.body.style.overflow = "";
     }
 
-    // Expose this so your inline onclick can call it
+    // Make this callable from inline onclick
     window.openCarModalFromButton = function (button) {
         const card = button.closest(".car-card");
         const carData = {
@@ -45,16 +46,19 @@ document.addEventListener("DOMContentLoaded", function () {
         openModal(carData);
     };
 
+    // Close modal with close button
     closeBtn.addEventListener("click", closeModal);
 
+    // Close when clicking outside modal content
     modal.addEventListener("click", (event) => {
         if (event.target === modal || event.target.classList.contains("modal-wrapper")) {
             closeModal();
         }
     });
 
+    // Close with Escape key
     document.addEventListener("keydown", (event) => {
-        if (event.key === "Escape" && modal.classList.contains("show")) {
+        if (event.key === "Escape" && modal.classList.contains("open")) {
             closeModal();
         }
     });
