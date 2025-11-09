@@ -1,0 +1,32 @@
+﻿@model IEnumerable<CarsDisplay.Models.CarViewModel>
+
+@{
+    ViewData["Title"] = "Top Cars";
+}
+
+<h2 class="page-title">Top 10 Cars from 2004</h2>
+
+<div class="card-grid">
+    @foreach (var car in Model)
+    {
+        @await Html.PartialAsync("_CarCard", car)
+    }
+</div>
+
+<!-- Modal Window -->
+<div id="carModal" class="modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-wrapper">
+        <div class="modal-content">
+            <button class="modal-close" aria-label="Close">
+                <i class="fa-regular fa-circle-xmark"></i>
+            </button>
+            <div class="modal-image">
+                <img id="modalImage" src="" alt="" />
+            </div>
+            <div class="modal-body">
+                <h3 id="modalTitle"></h3>
+                <div id="modalDetails" class="modal-details"></div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,232 @@
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 60px;
+}
+
+/* Card grid */
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+    padding: 1rem;
+    align-items: start; /* avoid layout shift when cards scale */
+}
+
+/* Card */
+.car-card {
+    position: relative;           /* allow z-index changes on hover */
+    z-index: 0;
+    isolation: isolate;           /* create stacking context to avoid sibling overlap issues */
+    background: #fff;
+    border-radius: 15px;
+    box-shadow: 0 6px 18px rgba(18, 18, 18, 0.08);
+    overflow: visible;            /* allow scaled card to be visible */
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    transition: transform 180ms cubic-bezier(.2,.9,.2,1), box-shadow 180ms ease;
+    border: 1px solid rgba(0,0,0,0.04);
+    will-change: transform;
+}
+.car-card:hover {
+    transform: translateY(-8px) scale(1.03); /* modest lift + small scale */
+    box-shadow: 0 28px 46px rgba(18, 18, 18, 0.24);
+    z-index: 30;                  /* bring hovered card above neighbours */
+}
+
+/* Image */
+.car-card img {
+    width: 100%;
+    height: 140px;
+    object-fit: cover;
+    display: block;
+    border-top-left-radius: 15px;
+    border-top-right-radius: 15px;
+}
+
+/* Content */
+.card-content {
+    padding: 0.75rem 0.9rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+.card-content h3 {
+    margin: 0;
+    font-family: Dubai;
+    text-transform: uppercase;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #222;
+}
+
+/* Button — make it small and not full-width so it doesn't cover the whole card */
+.more-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;                   /* full-width as requested */
+    background: rgba(39, 0, 198, 0.52);
+    font-family: Dubai;
+    color: white;
+    border: none;
+    padding: 0.4rem 0.6rem;
+    border-radius: 25px;
+    font-size: 2rem;
+    font-weight: 800;
+    transition: all 0.2s ease-in-out;
+    cursor: pointer;
+    pointer-events: auto;
+    z-index: 2;                     /* sits above non-hover card content */
+}
+.more-btn:hover {
+    background: rgba(39, 0, 198, 0.92);
+    transform: scale(1.05);
+}
+
+/* Make sure the button doesn't block the parent's hover styles */
+.more-btn { z-index: 2; position: relative;}
+
+/* Modal overlay */
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(2,6,23,0.45);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    z-index: 1050;
+    display: none; /* Start hidden */
+}
+
+.modal.open {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-wrapper {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 1.25rem;
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.modal.open .modal-wrapper {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.modal-content {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    background: linear-gradient(135deg, rgba(255,255,255,0.85), rgba(255,255,255,0.75));
+    border-radius: 14px;
+    padding: 1.5rem;
+    box-shadow: 0 20px 50px rgba(3,10,25,0.6);
+    border: 1px solid rgba(255,255,255,0.18);
+    backdrop-filter: blur(8px);
+}
+
+/* image column */
+.modal-image {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.5rem;
+}
+.modal-image img {
+    width: 100%;
+    height: 100%;
+    max-height: 360px;
+    object-fit: cover;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(6,18,40,0.25);
+}
+
+/* body column */
+.modal-body {
+    padding: 0.5rem 0.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    align-items: flex-start;
+}
+#modalTitle {
+    margin: 0;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: #062244;
+}
+.modal-details {
+    color: #18314a;
+    font-size: 0.98rem;
+    line-height: 1.5;
+}
+
+/* close control */
+.modal-close {
+    position: absolute;
+    right: 12px;
+    top: 10px;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.88);
+    border: 1px solid rgba(8,20,40,0.06);
+    color: #062244;
+    font-size: 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 5;
+    box-shadow: 0 6px 18px rgba(6,18,40,0.08);
+    transition: transform 140ms ease, background 140ms ease, box-shadow 140ms ease;
+}
+.modal-close:hover {
+    transform: scale(1.06);
+    background: rgba(255,255,255,1);
+    box-shadow: 0 10px 26px rgba(6,18,40,0.12);
+}
+
+/* responsive */
+@media (max-width: 720px) {
+    .modal-content {
+        grid-template-columns: 1fr;
+        padding: 0.9rem;
+    }
+    .modal-image img { max-height: 220px; border-radius: 8px; }
+    #modalTitle { font-size: 1.1rem; }
+    .modal-close { right: 8px; top: 8px; width: 36px; height: 36px; }
+}
+
+/* subtle focus styles for accessibility */
+.modal-close:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(3,132,252,0.18);
+}

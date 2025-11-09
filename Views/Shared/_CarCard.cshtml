@@ -1,0 +1,18 @@
+﻿@model CarsDisplay.Models.CarViewModel
+
+<div class="car-card"
+     data-make="@Model.Make"
+     data-model="@Model.Model"
+     data-year="@Model.Year"
+     data-class="@Model.Class"
+     data-drive="@Model.Drive"
+     data-fuel="@Model.Fuel_Type"
+     data-transmission="@Model.Transmission"
+     data-image="@Model.ImageUrl">
+    <img src="@Model.ImageUrl" alt="@Model.Make @Model.Model" />
+    <div class="card-content">
+        <h3>@Model.Make @Model.Model</h3>
+        <button class="more-btn" type="button" onclick="openCarModalFromButton(this)"><i class="fa-solid fa-circle-info"></i></button>
+    </div>
+</div>
+
